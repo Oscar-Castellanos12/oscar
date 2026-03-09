@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Brasa | Miami Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest: #1C2B1E;
+      --deep: #111811;
+      --moss: #2E3D2F;
+      --ember: #C4622D;
+      --amber: #E8A24A;
+      --cream: #F5EDD8;
+      --warm-white: #FAF7F0;
+      --muted: #8A9B8B;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--deep); color: var(--cream); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.8rem 5rem;
+      background: linear-gradient(to bottom, rgba(17,24,17,0.98), transparent);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--cream);
+    }
+    .nav-logo em { font-style: italic; color: var(--amber); }
+    .nav-links { display: flex; gap: 3rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: rgba(245,237,216,0.6); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-reserve {
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ember); border: 1px solid rgba(196,98,45,0.5);
+      padding: 0.6rem 1.4rem; background: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: all 0.3s;
+    }
+    .nav-reserve:hover { background: var(--ember); color: white; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+      background: var(--deep);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 60%, rgba(196,98,45,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 30%, rgba(232,162,74,0.08) 0%, transparent 40%),
+        radial-gradient(ellipse at 60% 90%, rgba(44,61,47,0.8) 0%, transparent 60%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.03;
+      background-image: repeating-linear-gradient(45deg, var(--cream) 0, var(--cream) 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 5rem 8rem;
+      max-width: 800px;
+      animation: fadeUp 1.2s ease both;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 2rem; font-weight: 400;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-eyebrow::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--amber); opacity: 0.5; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 300; line-height: 0.9;
+      letter-spacing: -0.01em; margin-bottom: 2.5rem;
+      color: var(--cream);
+    }
+    .hero h1 em { font-style: italic; color: var(--amber); display: block; }
+    .hero-sub {
+      font-size: 1rem; line-height: 1.9; font-weight: 300;
+      color: rgba(245,237,216,0.6); max-width: 420px; margin-bottom: 3rem;
+    }
+    .hero-actions { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+    .btn-ember {
+      background: var(--ember); color: var(--warm-white);
+      padding: 1rem 2.5rem; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background 0.3s, transform 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-ember:hover { background: #d4703b; transform: translateY(-2px); }
+    .btn-outline-cream {
+      color: rgba(245,237,216,0.7); font-size: 0.78rem; font-weight: 400;
+      letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+      border-bottom: 1px solid rgba(245,237,216,0.25); padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .btn-outline-cream:hover { color: var(--cream); border-color: var(--cream); }
+    .hero-right-float {
+      position: absolute; right: 5rem; top: 50%; transform: translateY(-50%);
+      text-align: right; z-index: 2;
+    }
+    .hero-float-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12rem; font-weight: 300;
+      color: rgba(245,237,216,0.04); line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    .hero-float-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic;
+      color: rgba(245,237,216,0.2); letter-spacing: 0.1em;
+    }
+
+    /* DIVIDER */
+    .divider {
+      display: flex; align-items: center; gap: 2rem;
+      padding: 2.5rem 5rem; background: var(--moss);
+      overflow: hidden;
+    }
+    .divider-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem; font-style: italic;
+      color: rgba(245,237,216,0.5); white-space: nowrap;
+      letter-spacing: 0.1em;
+    }
+    .divider-line { flex: 1; height: 1px; background: rgba(245,237,216,0.1); }
+    .divider-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+
+    /* MENU */
+    .menu { padding: 8rem 5rem; background: var(--forest); }
+    .menu-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5rem; }
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem; font-weight: 400; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1.1; color: var(--cream); }
+    .section-title em { font-style: italic; color: var(--amber); }
+    .menu-note { font-size: 0.82rem; color: var(--muted); font-style: italic; max-width: 220px; text-align: right; line-height: 1.6; }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(245,237,216,0.06); }
+    .menu-item {
+      background: var(--forest); padding: 2.5rem 3rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 2rem; transition: background 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .menu-item::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+      background: var(--ember); transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.4s;
+    }
+    .menu-item:hover { background: rgba(196,98,45,0.05); }
+    .menu-item:hover::before { transform: scaleY(1); }
+    .menu-item-left { flex: 1; }
+    .menu-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--cream); margin-bottom: 0.5rem; }
+    .menu-item-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+    .menu-item-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--amber); white-space: nowrap; font-weight: 300; }
+
+    /* ABOUT */
+    .about {
+      padding: 8rem 5rem;
+      display: grid; grid-template-columns: 5fr 4fr; gap: 6rem; align-items: center;
+      background: var(--deep);
+    }
+    .about-text-block .eyebrow { margin-bottom: 1.5rem; }
+    .about-body { font-size: 1.05rem; line-height: 2; color: rgba(245,237,216,0.65); font-weight: 300; margin-bottom: 1.5rem; }
+    .about-body strong { color: var(--cream); font-weight: 400; }
+    .about-visual-block { position: relative; }
+    .about-box {
+      background: var(--moss); aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7rem; position: relative; overflow: hidden;
+    }
+    .about-box::after {
+      content: 'LA BRASA';
+      position: absolute; bottom: 2rem; left: 0; right: 0; text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; letter-spacing: 0.4em; color: rgba(245,237,216,0.08);
+      text-transform: uppercase;
+    }
+    .about-float {
+      position: absolute; bottom: -2rem; left: -2rem;
+      background: var(--ember); padding: 1.5rem 2rem;
+    }
+    .about-float-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: white; line-height: 1; }
+    .about-float-text { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-top: 0.3rem; }
+
+    /* HOURS + CONTACT */
+    .info-section {
+      background: var(--moss);
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+    }
+    .info-block { padding: 5rem 4rem; border-right: 1px solid rgba(245,237,216,0.06); }
+    .info-block:last-child { border-right: none; }
+    .info-block .eyebrow { margin-bottom: 2rem; }
+    .info-block .section-title { font-size: 1.8rem; margin-bottom: 2.5rem; }
+    .hours-list { display: flex; flex-direction: column; gap: 0; }
+    .hours-row { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid rgba(245,237,216,0.06); font-size: 0.88rem; }
+    .hours-day { color: var(--muted); }
+    .hours-time { color: var(--cream); }
+    .contact-list { display: flex; flex-direction: column; gap: 1.8rem; }
+    .contact-row { display: flex; flex-direction: column; gap: 0.3rem; }
+    .contact-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--amber); }
+    .contact-val { font-size: 0.95rem; color: var(--cream); line-height: 1.5; }
+    .map-box {
+      background: var(--deep); aspect-ratio: unset; min-height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.8rem; margin-top: 2rem;
+      border: 1px solid rgba(245,237,216,0.06);
+    }
+    .map-box span { font-size: 2rem; }
+    .map-box p { font-size: 0.8rem; color: var(--muted); text-align: center; line-height: 1.6; }
+
+    /* RESERVATION CTA */
+    .reserve-cta {
+      padding: 8rem 5rem; background: var(--deep);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .reserve-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(196,98,45,0.15) 0%, transparent 60%);
+    }
+    .reserve-cta .eyebrow { position: relative; z-index: 2; }
+    .reserve-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem); font-weight: 300;
+      line-height: 1.05; color: var(--cream); margin: 1.5rem 0 3rem;
+      position: relative; z-index: 2;
+    }
+    .reserve-big em { font-style: italic; color: var(--amber); }
+    .reserve-cta .btn-ember { position: relative; z-index: 2; }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep); padding: 2.5rem 5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid rgba(245,237,216,0.06);
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; }
+    .footer-logo em { font-style: italic; color: var(--amber); }
+    .footer-copy { font-size: 0.75rem; color: rgba(245,237,216,0.25); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,237,216,0.25); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--amber); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links, .nav-reserve { display: none; }
+      .hero-content { padding: 0 1.5rem 6rem; }
+      .hero-right-float { display: none; }
+      .divider { padding: 2rem 1.5rem; }
+      .menu { padding: 5rem 1.5rem; }
+      .menu-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .menu-note { text-align: left; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 4rem; }
+      .info-section { grid-template-columns: 1fr; }
+      .info-block { border-right: none; border-bottom: 1px solid rgba(245,237,216,0.06); padding: 4rem 1.5rem; }
+      .reserve-cta { padding: 5rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><em>La</em> Brasa</div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-reserve">Reserve a Table</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Miami, Wynwood — Est. 2019</div>
+      <h1>Fire.<br><em>Flavor.</em><br>Miami.</h1>
+      <p class="hero-sub">An intimate dining experience rooted in Latin tradition. Wood-fired cooking, bold flavors, and the warmth of a real family kitchen.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-ember">Reserve a Table</a>
+        <a href="#menu" class="btn-outline-cream">View Menu</a>
+      </div>
+    </div>
+    <div class="hero-right-float">
+      <div class="hero-float-num">🔥</div>
+      <div class="hero-float-tag">Wood-fired since 2019</div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider">
+    <span class="divider-dot"></span>
+    <span class="divider-text">Wood-fired cooking</span>
+    <div class="divider-line"></div>
+    <span class="divider-dot"></span>
+    <span class="divider-text">Latin flavors</span>
+    <div class="divider-line"></div>
+    <span class="divider-dot"></span>
+    <span class="divider-text">Wynwood, Miami</span>
+    <div class="divider-line"></div>
+    <span class="divider-dot"></span>
+    <span class="divider-text">Open 7 days</span>
+    <div class="divider-line"></div>
+    <span class="divider-dot"></span>
+    <span class="divider-text">Reservations welcome</span>
+    <span class="divider-dot"></span>
+  </div>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="menu-header">
+      <div>
+        <div class="eyebrow">What We Serve</div>
+        <h2 class="section-title">Our <em>Menu</em></h2>
+      </div>
+      <p class="menu-note">Dishes change seasonally. Ask your server about today's specials.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Ceviche de Camarón</div>
+          <div class="menu-item-desc">Fresh shrimp, lime, ají amarillo, red onion, cilantro, chifles</div>
+        </div>
+        <div class="menu-item-price">$18</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Tostones con Mojo</div>
+          <div class="menu-item-desc">Crispy fried plantains, garlic mojo sauce, house pickled peppers</div>
+        </div>
+        <div class="menu-item-price">$10</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Pollo a la Brasa</div>
+          <div class="menu-item-desc">Wood-fired half chicken, chimichurri, roasted yuca, salsa criolla</div>
+        </div>
+        <div class="menu-item-price">$28</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Costillas de Res</div>
+          <div class="menu-item-desc">Slow-smoked beef short ribs, black bean purée, plantain mash</div>
+        </div>
+        <div class="menu-item-price">$42</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Arroz con Leche</div>
+          <div class="menu-item-desc">Creamy rice pudding, cinnamon, dulce de leche, toasted coconut</div>
+        </div>
+        <div class="menu-item-price">$9</div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Churros de la Casa</div>
+          <div class="menu-item-desc">Fresh churros, dark chocolate dipping sauce, cajeta caramel</div>
+        </div>
+        <div class="menu-item-price">$10</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-text-block">
+      <div class="eyebrow">Our Story</div>
+      <h2 class="section-title">Cooked with <em>Fire &<br>Tradition</em></h2>
+      <br>
+      <p class="about-body">La Brasa was born from a simple obsession — <strong>food cooked over real fire</strong>. Our founders grew up eating around wood-fired pits in Colombia and Cuba, and when they landed in Miami, they knew the city needed a taste of home.</p>
+      <p class="about-body">Every dish is made from scratch using <strong>seasonal ingredients, family recipes, and an open wood-burning flame</strong>. No shortcuts. No freezers. Just fire, flavor, and love.</p>
+    </div>
+    <div class="about-visual-block">
+      <div class="about-box">🔥</div>
+      <div class="about-float">
+        <div class="about-float-num">5★</div>
+        <div class="about-float-text">Google Reviews</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS + CONTACT + MAP -->
+  <div class="info-section" id="contact">
+    <div class="info-block">
+      <div class="eyebrow">When to Visit</div>
+      <h3 class="section-title">Hours</h3>
+      <div class="hours-list">
+        <div class="hours-row"><span class="hours-day">Mon – Thu</span><span class="hours-time">12pm – 10pm</span></div>
+        <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">12pm – 11pm</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">11am – 11pm</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">11am – 9pm</span></div>
+        <div class="hours-row"><span class="hours-day">Happy Hour</span><span class="hours-time">Mon–Fri 3–6pm</span></div>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="eyebrow">Get in Touch</div>
+      <h3 class="section-title">Contact</h3>
+      <div class="contact-list">
+        <div class="contact-row">
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">(305) 555-0341</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Email</div>
+          <div class="contact-val">hello@labrasamiami.com</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Instagram</div>
+          <div class="contact-val">@labrasa_miami</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Reservations</div>
+          <div class="contact-val">Call or walk in — we always find you a seat</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="eyebrow">Find Us</div>
+      <h3 class="section-title">Location</h3>
+      <div class="map-box">
+        <span>📍</span>
+        <p>2741 NW 2nd Ave<br>Wynwood, Miami FL 33127</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESERVE CTA -->
+  <section class="reserve-cta">
+    <div class="eyebrow">Come Hungry</div>
+    <h2 class="reserve-big">Join us for<br><em>a night to remember</em></h2>
+    <a href="#contact" class="btn-ember">Reserve Your Table</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><em>La</em> Brasa</div>
+    <div class="footer-copy">© 2025 La Brasa Miami. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
