@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Spa — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAV
+  ═══════════════════════════════════════ -->
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">[ Logo Here ]</a>
+      <ul class="nav__links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="team.html">Our Team</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="booking.html">Book</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a href="booking.html" class="btn btn--primary">Book Now</a>
+      </div>
+      <button class="nav__hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section class="hero">
+
+    <!-- Background image placeholder -->
+    <div class="hero__bg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      [ Hero Background Image — Full Width, High Resolution ]
+    </div>
+
+    <div class="hero__overlay"></div>
+
+    <div class="container">
+      <div class="hero__content">
+        <p class="hero__eyebrow">[ Eyebrow / Tagline Here ]</p>
+        <h1 class="hero__title">Headline<br/>Title Here</h1>
+        <p class="hero__sub">Subheadline placeholder text — describe the core value proposition of the spa in one or two sentences.</p>
+        <div class="hero__actions">
+          <a href="booking.html" class="btn btn--primary">Book Now</a>
+          <a href="products.html" class="btn btn--outline">Shop Products</a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       ABOUT STRIP
+  ═══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="about-strip">
+
+        <!-- Left: image -->
+        <div class="img-placeholder about-strip__img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span class="placeholder-label">About Section Image</span>
+        </div>
+
+        <!-- Right: text -->
+        <div class="about-strip__body">
+          <p class="section-label">About the Practice</p>
+          <h2>What We Do —<br/>Title Here</h2>
+          <p>
+            Body text placeholder. Describe the practice, its philosophy, and the
+            services offered. This paragraph should be warm, professional, and
+            reassuring — setting the tone for the patient relationship.
+          </p>
+          <p>
+            Secondary paragraph placeholder. Include any credentials, years of
+            experience, or notable differentiators that build trust with prospective
+            patients visiting the site for the first time.
+          </p>
+          <a href="team.html" class="btn btn--outline mt-lg" style="margin-top:32px">Meet Our Team</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SERVICES TEASER
+  ═══════════════════════════════════════ -->
+  <section class="section section--pink">
+    <div class="container text-center">
+      <p class="section-label">What We Offer</p>
+      <h2>Services Title Here</h2>
+      <p style="color:var(--text-light);margin-top:16px;max-width:540px;margin-inline:auto;">
+        Short services overview placeholder. List the main treatment categories
+        or a brief summary of what the spa specializes in.
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:48px;">
+        <!-- Service card × 3 -->
+        <div style="background:var(--white);border-radius:var(--radius-lg);padding:36px 24px;box-shadow:var(--shadow-card);">
+          <div style="width:48px;height:48px;background:var(--pink-soft);border-radius:50%;margin:0 auto 16px;"></div>
+          <h3>Service 1 Title</h3>
+          <p style="color:var(--text-light);font-size:14px;margin-top:8px;">Service description placeholder text goes here.</p>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius-lg);padding:36px 24px;box-shadow:var(--shadow-card);">
+          <div style="width:48px;height:48px;background:var(--pink-soft);border-radius:50%;margin:0 auto 16px;"></div>
+          <h3>Service 2 Title</h3>
+          <p style="color:var(--text-light);font-size:14px;margin-top:8px;">Service description placeholder text goes here.</p>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius-lg);padding:36px 24px;box-shadow:var(--shadow-card);">
+          <div style="width:48px;height:48px;background:var(--pink-soft);border-radius:50%;margin:0 auto 16px;"></div>
+          <h3>Service 3 Title</h3>
+          <p style="color:var(--text-light);font-size:14px;margin-top:8px;">Service description placeholder text goes here.</p>
+        </div>
+      </div>
+      <a href="booking.html" class="btn btn--primary mt-lg" style="margin-top:40px">Book a Consultation</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4>[ Logo Here ]</h4>
+          <p>Tagline or short description of the practice. One to two sentences.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigate</h4>
+          <a href="index.html">Home</a>
+          <a href="team.html">Our Team</a>
+          <a href="products.html">Products</a>
+          <a href="booking.html">Book Now</a>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <p>[ Address Here ]</p>
+          <p>[ Phone Number Here ]</p>
+          <p>[ Email Here ]</p>
+        </div>
+        <div class="footer__col">
+          <h4>Hours</h4>
+          <p>[ Hours Here ]</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        &copy; 2025 [ Practice Name Here ]. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
